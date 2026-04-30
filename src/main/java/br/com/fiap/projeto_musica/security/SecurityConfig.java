@@ -28,11 +28,7 @@ public class SecurityConfig {
 		
 		request.csrf(csrf -> csrf.disable())
 		.headers(header -> header.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
-		.authorizeHttpRequests(req ->
-		req.requestMatchers("/autenticacao/**","/swagger-ui/**","/v3/**").permitAll()
-		.anyRequest().authenticated())
-		.addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
-		.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+		.authorizeHttpRequests(auth ->auth.anyRequest().permitAll());
 		//autheticated e sim vai validar se o token é valido e claro vai validar se existe redidicao 
 		//v3 apenas o swagger tem acesso
 		return request.build();
